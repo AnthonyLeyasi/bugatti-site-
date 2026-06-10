@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURION — Ultra-luxury hypercars engineered for those who define the extraordinary.">
+  <title>AURION | Beyond Velocity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#" class="nav__logo" aria-label="AURION home">AURION</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#models">Models</a></li>
+        <li><a href="#craftsmanship">Craftsmanship</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav__cta">Inquire</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__video-wrap">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        >
+          <source
+            src="https://videos.pexels.com/video-files/4484070/4484070-uhd_2560_1440_25fps.mp4"
+            type="video/mp4"
+          >
+        </video>
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__content reveal">
+        <p class="hero__eyebrow">Est. MMXXIV · Geneva</p>
+        <h1 class="hero__title">Beyond<br><em>Velocity</em></h1>
+        <p class="hero__subtitle">
+          Where precision engineering meets uncompromising artistry.
+          AURION crafts hypercars for those who refuse the ordinary.
+        </p>
+        <div class="hero__actions">
+          <a href="#models" class="btn btn--primary">Explore Lineup</a>
+          <a href="#craftsmanship" class="btn btn--ghost">Our Philosophy</a>
+        </div>
+      </div>
+      <a href="#models" class="hero__scroll" aria-label="Scroll to models">
+        <span>Discover</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Models / Lineup -->
+    <section class="section models" id="models">
+      <div class="container">
+        <header class="section__header reveal">
+          <span class="section__eyebrow">The Collection</span>
+          <h2 class="section__title">Model Lineup</h2>
+          <p class="section__desc">
+            Three distinct expressions of power, each sculpted to transcend
+            the boundary between machine and masterpiece.
+          </p>
+        </header>
+        <div class="models__grid">
+          <article class="model-card reveal">
+            <div class="model-card__image">
+              <img
+                src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="AURION Véloce hypercar in metallic silver"
+                loading="lazy"
+              >
+            </div>
+            <div class="model-card__body">
+              <span class="model-card__series">Series I</span>
+              <h3 class="model-card__name">Véloce</h3>
+              <p class="model-card__tagline">The purest expression of speed</p>
+              <ul class="model-card__specs">
+                <li><strong>1,480</strong> HP</li>
+                <li><strong>2.4s</strong> 0–60</li>
+                <li><strong>248</strong> MPH</li>
+              </ul>
+              <a href="#contact" class="model-card__link">Configure <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="model-card model-card--featured reveal">
+            <div class="model-card__image">
+              <img
+                src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="AURION Nocturne grand tourer in deep black"
+                loading="lazy"
+              >
+            </div>
+            <div class="model-card__body">
+              <span class="model-card__series">Flagship</span>
+              <h3 class="model-card__name">Nocturne</h3>
+              <p class="model-card__tagline">Grand touring, reimagined</p>
+              <ul class="model-card__specs">
+                <li><strong>1,620</strong> HP</li>
+                <li><strong>2.1s</strong> 0–60</li>
+                <li><strong>261</strong> MPH</li>
+              </ul>
+              <a href="#contact" class="model-card__link">Configure <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="model-card reveal">
+            <div class="model-card__image">
+              <img
+                src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="AURION Stratos limited edition in racing red"
+                loading="lazy"
+              >
+            </div>
+            <div class="model-card__body">
+              <span class="model-card__series">Limited · 99 Units</span>
+              <h3 class="model-card__name">Stratos</h3>
+              <p class="model-card__tagline">Track-born, road-refined</p>
+              <ul class="model-card__specs">
+                <li><strong>1,750</strong> HP</li>
+                <li><strong>1.9s</strong> 0–60</li>
+                <li><strong>275</strong> MPH</li>
+              </ul>
+              <a href="#contact" class="model-card__link">Configure <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship -->
+    <section class="section craftsmanship" id="craftsmanship">
+      <div class="craftsmanship__visual reveal">
+        <img
+          src="https://images.pexels.com/photos/1149137/pexels-photo-1149137.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          alt="Artisan hands crafting a luxury automotive interior"
+          loading="lazy"
+        >
+        <div class="craftsmanship__visual-overlay"></div>
+      </div>
+      <div class="container craftsmanship__content">
+        <header class="section__header reveal">
+          <span class="section__eyebrow">The Atelier</span>
+          <h2 class="section__title">Craftsmanship</h2>
+        </header>
+        <div class="craftsmanship__grid">
+          <div class="craftsmanship__text reveal">
+            <p class="craftsmanship__lead">
+              Every AURION begins as a vision — then becomes a 1,200-hour
+              collaboration between engineers, leather artisans, and carbon
+              composite specialists in our atelier outside Geneva.
+            </p>
+            <p>
+              We source only the finest materials: hand-stitched Alcantara from
+              Tuscan mills, aerospace-grade titanium hardware, and bespoke paint
+              formulations developed exclusively for each commission.
+            </p>
+          </div>
+          <ul class="craftsmanship__pillars reveal">
+            <li class="pillar">
+              <span class="pillar__number">01</span>
+              <h3 class="pillar__title">Bespoke Commissions</h3>
+              <p class="pillar__text">
+                No two AURION vehicles are identical. Owners collaborate directly
+                with our design council to realize their vision.
+              </p>
+            </li>
+            <li class="pillar">
+              <span class="pillar__number">02</span>
+              <h3 class="pillar__title">Carbon Monocoque</h3>
+              <p class="pillar__text">
+                Our proprietary weave achieves a strength-to-weight ratio that
+                redefines structural integrity at 200+ mph.
+              </p>
+            </li>
+            <li class="pillar">
+              <span class="pillar__number">03</span>
+              <h3 class="pillar__title">Hand-Finished</h3>
+              <p class="pillar__text">
+                Each panel is inspected under museum lighting. Imperfections
+                measured in microns — and eliminated.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Specs -->
+    <section class="section performance" id="performance">
+      <div class="container">
+        <header class="section__header reveal">
+          <span class="section__eyebrow">Engineering</span>
+          <h2 class="section__title">Performance</h2>
+          <p class="section__desc">
+            Numbers that speak to obsession. Every metric is the result of
+            relentless pursuit — tested at Nürburgring, validated at Monza.
+          </p>
+        </header>
+        <div class="performance__layout">
+          <div class="performance__stats reveal">
+            <div class="stat" data-count="1750">
+              <span class="stat__value"><span class="stat__number">0</span></span>
+              <span class="stat__unit">HP</span>
+              <span class="stat__label">Quad-Turbo V16</span>
+            </div>
+            <div class="stat" data-count="1.9">
+              <span class="stat__value"><span class="stat__number">0</span></span>
+              <span class="stat__unit">sec</span>
+              <span class="stat__label">0–60 MPH</span>
+            </div>
+            <div class="stat" data-count="275">
+              <span class="stat__value"><span class="stat__number">0</span></span>
+              <span class="stat__unit">MPH</span>
+              <span class="stat__label">Top Speed</span>
+            </div>
+            <div class="stat" data-count="1200">
+              <span class="stat__value"><span class="stat__number">0</span></span>
+              <span class="stat__unit">hrs</span>
+              <span class="stat__label">Build Time</span>
+            </div>
+          </div>
+          <div class="performance__details reveal">
+            <div class="spec-block">
+              <h3 class="spec-block__title">Powertrain</h3>
+              <dl class="spec-list">
+                <div class="spec-list__row">
+                  <dt>Engine</dt>
+                  <dd>8.3L Quad-Turbo V16</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Transmission</dt>
+                  <dd>7-Speed Dual-Clutch Xtrac</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Drivetrain</dt>
+                  <dd>All-Wheel Drive with Torque Vectoring</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Redline</dt>
+                  <dd>8,200 RPM</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="spec-block">
+              <h3 class="spec-block__title">Chassis</h3>
+              <dl class="spec-list">
+                <div class="spec-list__row">
+                  <dt>Structure</dt>
+                  <dd>Carbon-Titanium Monocoque</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Weight</dt>
+                  <dd>2,756 lbs (dry)</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Aero</dt>
+                  <dd>Active Rear Wing · 1,200 lbs Downforce</dd>
+                </div>
+                <div class="spec-list__row">
+                  <dt>Braking</dt>
+                  <dd>Ceramic Composite · 98 ft from 60</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <header class="section__header reveal">
+          <span class="section__eyebrow">Visual Archive</span>
+          <h2 class="section__title">Gallery</h2>
+          <p class="section__desc">
+            Moments captured where engineering becomes art — on the circuit,
+            in the atelier, and on the open road.
+          </p>
+        </header>
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--wide reveal">
+            <img
+              src="https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Luxury sports car on a mountain road at dusk"
+              loading="lazy"
+            >
+            <figcaption>Alpine Proving Grounds</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img
+              src="https://images.pexels.com/photos/1719648/pexels-photo-1719648.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Close-up of a high-performance car wheel"
+              loading="lazy"
+            >
+            <figcaption>Forged Magnesium</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img
+              src="https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Sports car interior with premium leather"
+              loading="lazy"
+            >
+            <figcaption>Interior Atelier</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img
+              src="https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Hypercar on a racetrack"
+              loading="lazy"
+            >
+            <figcaption>Monza Circuit</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--tall reveal">
+            <img
+              src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Sleek black sports car profile"
+              loading="lazy"
+            >
+            <figcaption>Nocturne Profile</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img
+              src="https://images.pexels.com/photos/2127022/pexels-photo-2127022.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Car detail with dramatic lighting"
+              loading="lazy"
+            >
+            <figcaption>Light & Form</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner reveal">
+        <span class="section__eyebrow">Private Collection</span>
+        <h2 class="contact__title">Begin Your Commission</h2>
+        <p class="contact__text">
+          AURION accepts a limited number of commissions each year.
+          Connect with our concierge to explore availability and bespoke options.
+        </p>
+        <a href="mailto:concierge@aurion-hypercars.com" class="btn btn--primary btn--large">
+          Contact Concierge
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="footer__logo">AURION</a>
+      <p class="footer__tagline">Beyond Velocity</p>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#models">Models</a>
+        <a href="#craftsmanship">Craftsmanship</a>
+        <a href="#performance">Performance</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+      <p class="footer__copy">&copy; 2026 AURION Hypercars. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
