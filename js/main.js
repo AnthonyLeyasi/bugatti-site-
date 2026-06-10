@@ -1,18 +1,22 @@
 /**
- * AURION — Luxury Automotive Homepage
- * Scroll animations, stat counters, navigation
+ * AURION — Bugatti-inspired immersive homepage
+ * Scroll reveals, horizontal model track, nav drawer
  */
 
 (function () {
   'use strict';
 
   const header = document.getElementById('header');
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
+  const navMenu = document.getElementById('navMenu');
+  const navClose = document.getElementById('navClose');
+  const navDrawer = document.getElementById('navDrawer');
+  const modelsTrack = document.getElementById('modelsTrack');
+  const modelsProgress = document.getElementById('modelsProgress');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- Sticky header on scroll ---- */
+  /* ---- Sticky header ---- */
   function handleScroll() {
-    if (window.scrollY > 60) {
+    if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
@@ -22,26 +26,49 @@
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  /* ---- Mobile navigation ---- */
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function () {
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
+  /* ---- Nav drawer ---- */
+  function openDrawer() {
+    navDrawer.classList.add('open');
+    navDrawer.setAttribute('aria-hidden', 'false');
+    navMenu.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    navDrawer.classList.remove('open');
+    navDrawer.setAttribute('aria-hidden', 'true');
+    navMenu.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (navMenu && navDrawer) {
+    navMenu.addEventListener('click', openDrawer);
+  }
+
+  if (navClose) {
+    navClose.addEventListener('click', closeDrawer);
+  }
+
+  if (navDrawer) {
+    navDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
     });
 
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+    navDrawer.addEventListener('click', function (e) {
+      if (e.target === navDrawer) {
+        closeDrawer();
+      }
     });
   }
 
-  /* ---- Reveal on scroll (Intersection Observer) ---- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navDrawer && navDrawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+  /* ---- Reveal on scroll ---- */
   const revealElements = document.querySelectorAll('.reveal');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (prefersReducedMotion) {
     revealElements.forEach(function (el) {
@@ -58,81 +85,96 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.1,
+        rootMargin: '0px 0px -60px 0px',
       }
     );
 
     revealElements.forEach(function (el, index) {
-      el.style.transitionDelay = (index % 4) * 0.08 + 's';
+      el.style.transitionDelay = (index % 5) * 0.06 + 's';
       revealObserver.observe(el);
     });
   }
 
-  /* ---- Animated stat counters ---- */
-  const stats = document.querySelectorAll('.stat');
+  /* ---- Model reveal parallax zoom ---- */
+  const modelReveals = document.querySelectorAll('.model-reveal');
 
-  function animateCounter(element, target, duration) {
-    const numberEl = element.querySelector('.stat__number');
-    const isDecimal = target % 1 !== 0;
-    const start = performance.now();
-
-    function update(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = target * eased;
-
-      numberEl.textContent = isDecimal
-        ? current.toFixed(1)
-        : Math.floor(current).toLocaleString();
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        numberEl.textContent = isDecimal
-          ? target.toFixed(1)
-          : target.toLocaleString();
-      }
-    }
-
-    requestAnimationFrame(update);
-  }
-
-  if (!prefersReducedMotion) {
-    const statObserver = new IntersectionObserver(
+  if (!prefersReducedMotion && modelReveals.length) {
+    const modelObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            const stat = entry.target;
-            const target = parseFloat(stat.dataset.count);
-            animateCounter(stat, target, 2000);
-            statObserver.unobserve(stat);
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.remove('in-view');
           }
         });
       },
-      { threshold: 0.5 }
+      { threshold: 0.25 }
     );
 
-    stats.forEach(function (stat) {
-      statObserver.observe(stat);
+    modelReveals.forEach(function (section) {
+      modelObserver.observe(section);
     });
   } else {
-    stats.forEach(function (stat) {
-      const target = parseFloat(stat.dataset.count);
-      const numberEl = stat.querySelector('.stat__number');
-      const isDecimal = target % 1 !== 0;
-      numberEl.textContent = isDecimal
-        ? target.toFixed(1)
-        : target.toLocaleString();
+    modelReveals.forEach(function (section) {
+      section.classList.add('in-view');
     });
   }
 
-  /* ---- Hero video: ensure playback on mobile ---- */
+  /* ---- Horizontal models scroll progress ---- */
+  function updateModelsProgress() {
+    if (!modelsTrack || !modelsProgress) return;
+
+    const maxScroll = modelsTrack.scrollWidth - modelsTrack.clientWidth;
+    if (maxScroll <= 0) {
+      modelsProgress.style.width = '100%';
+      return;
+    }
+
+    const ratio = modelsTrack.scrollLeft / maxScroll;
+    modelsProgress.style.width = (ratio * 100) + '%';
+  }
+
+  if (modelsTrack) {
+    modelsTrack.addEventListener('scroll', updateModelsProgress, { passive: true });
+    window.addEventListener('resize', updateModelsProgress, { passive: true });
+    updateModelsProgress();
+
+    /* Drag-to-scroll on desktop */
+    if (!prefersReducedMotion) {
+      let isDragging = false;
+      let startX = 0;
+      let scrollLeft = 0;
+
+      modelsTrack.addEventListener('mousedown', function (e) {
+        isDragging = true;
+        startX = e.pageX - modelsTrack.offsetLeft;
+        scrollLeft = modelsTrack.scrollLeft;
+        modelsTrack.style.scrollSnapType = 'none';
+      });
+
+      window.addEventListener('mouseup', function () {
+        if (!isDragging) return;
+        isDragging = false;
+        modelsTrack.style.scrollSnapType = 'x mandatory';
+      });
+
+      modelsTrack.addEventListener('mousemove', function (e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - modelsTrack.offsetLeft;
+        const walk = (x - startX) * 1.2;
+        modelsTrack.scrollLeft = scrollLeft - walk;
+      });
+    }
+  }
+
+  /* ---- Hero video autoplay ---- */
   const heroVideo = document.querySelector('.hero__video');
   if (heroVideo) {
     heroVideo.play().catch(function () {
-      /* Autoplay blocked — poster image remains visible */
+      /* Autoplay blocked — poster remains visible */
     });
   }
 
@@ -149,7 +191,7 @@
       const headerHeight = header ? header.offsetHeight : 0;
       const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
 
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   });
 })();
