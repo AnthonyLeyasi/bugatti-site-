@@ -1,5 +1,5 @@
 /**
- * AURION — Bugatti-inspired immersive homepage
+ * BUGATTI — Layout clone with immersive scroll
  * Lenis smooth scroll · GSAP ScrollTrigger · horizontal models
  */
 
@@ -11,9 +11,26 @@
   const navClose = document.getElementById('navClose');
   const navDrawer = document.getElementById('navDrawer');
   const modelsProgress = document.getElementById('modelsProgress');
+  const announcement = document.getElementById('announcement');
+  const announcementClose = document.getElementById('announcementClose');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let lenis = null;
+
+  /* ---- Announcement bar ---- */
+
+  document.body.classList.add('announcement-visible');
+
+  function dismissAnnouncement() {
+    if (!announcement) return;
+    announcement.classList.add('hidden');
+    document.body.classList.remove('announcement-visible');
+    ScrollTrigger.refresh();
+  }
+
+  if (announcementClose) {
+    announcementClose.addEventListener('click', dismissAnnouncement);
+  }
 
   /* ---- Nav drawer ---- */
 
@@ -69,14 +86,13 @@
     }
   }
 
-  /* ---- Hero video autoplay ---- */
+  /* ---- Video autoplay ---- */
 
-  const heroVideo = document.querySelector('.hero__video');
-  if (heroVideo) {
-    heroVideo.play().catch(function () {
+  document.querySelectorAll('video').forEach(function (video) {
+    video.play().catch(function () {
       /* Autoplay blocked — poster remains visible */
     });
-  }
+  });
 
   /* ---- Smooth anchor navigation ---- */
 
@@ -163,14 +179,13 @@
 
   ScrollTrigger.defaults({ scroller: document.documentElement });
 
-  /* ---- Hero pin + text reveal ---- */
+  /* ---- Hero pin + centered text reveal ---- */
 
-  const heroContent = document.querySelector('.hero__content');
-  const heroCaption = document.querySelector('.hero__caption');
+  const heroSignature = document.querySelector('.hero__signature');
   const heroTitle = document.querySelector('.hero__title');
   const heroCta = document.querySelector('.hero__content .text-link');
 
-  gsap.set([heroCaption, heroTitle, heroCta], { opacity: 0, y: 60 });
+  gsap.set([heroSignature, heroTitle, heroCta], { opacity: 0, y: 50 });
 
   const heroTl = gsap.timeline({
     scrollTrigger: {
@@ -185,22 +200,60 @@
   });
 
   heroTl
-    .to(heroCaption, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
-    .to(heroTitle, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.2')
-    .to(heroCta, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '-=0.25')
-    .to(heroContent, { y: -30, duration: 0.3, ease: 'power1.in' }, '+=0.2');
+    .to(heroSignature, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' })
+    .to(heroTitle, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.25')
+    .to(heroCta, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '-=0.2')
+    .to('.hero__content', { y: -20, duration: 0.3, ease: 'power1.in' }, '+=0.2');
 
-  /* ---- Brand statement reveal ---- */
+  /* ---- Editorial cards ---- */
 
-  gsap.from('.statement__text', {
+  document.querySelectorAll('.editorial-card').forEach(function (card) {
+    const content = card.querySelector('.editorial-card__content');
+    const video = card.querySelector('.editorial-card__video');
+
+    if (video) {
+      gsap.fromTo(video,
+        { scale: 1.12 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        }
+      );
+    }
+
+    if (content) {
+      gsap.from(content.children, {
+        opacity: 0,
+        y: 60,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 65%',
+          end: 'top 30%',
+          scrub: 1,
+        },
+      });
+    }
+  });
+
+  /* ---- Maison grid tiles ---- */
+
+  gsap.from('.maison-tile', {
     opacity: 0,
-    y: 80,
-    duration: 1,
+    y: 40,
+    stagger: 0.08,
     ease: 'power2.out',
     scrollTrigger: {
-      trigger: '.statement',
-      start: 'top 70%',
-      end: 'top 30%',
+      trigger: '.maison-grid',
+      start: 'top 80%',
+      end: 'top 40%',
       scrub: 1,
     },
   });
@@ -263,11 +316,11 @@
   /* ---- Model reveal sections (parallax + content reveal) ---- */
 
   document.querySelectorAll('.model-reveal').forEach(function (section) {
-    const img = section.querySelector('.model-reveal__media img');
+    const video = section.querySelector('.model-reveal__video');
     const content = section.querySelector('.model-reveal__content');
 
-    if (img) {
-      gsap.fromTo(img,
+    if (video) {
+      gsap.fromTo(video,
         { scale: 1.15 },
         {
           scale: 1,
@@ -299,13 +352,28 @@
     }
   });
 
-  /* ---- Bespoke feature block ---- */
+  /* ---- Brand statement ---- */
 
-  const featureMedia = document.querySelector('.feature-block__media img');
+  gsap.from('.statement__text', {
+    opacity: 0,
+    y: 80,
+    duration: 1,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.statement',
+      start: 'top 70%',
+      end: 'top 30%',
+      scrub: 1,
+    },
+  });
+
+  /* ---- Sur Mesure feature block ---- */
+
+  const featureVideo = document.querySelector('.feature-block__video');
   const featureContent = document.querySelector('.feature-block__content');
 
-  if (featureMedia) {
-    gsap.fromTo(featureMedia,
+  if (featureVideo) {
+    gsap.fromTo(featureVideo,
       { scale: 1.1, x: -30 },
       {
         scale: 1,
@@ -336,7 +404,7 @@
     });
   }
 
-  /* ---- Craftsmanship split block ---- */
+  /* ---- Heritage split block ---- */
 
   const craftMedia = document.querySelector('.craft-block__media img');
   const craftContent = document.querySelector('.craft-block__content');
@@ -372,61 +440,41 @@
     });
   }
 
-  /* ---- Ownership cards stagger ---- */
+  /* ---- BUGATTI Live ---- */
 
-  gsap.from('.ownership-card', {
-    opacity: 0,
-    y: 60,
-    stagger: 0.15,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.ownership__grid',
-      start: 'top 80%',
-      end: 'top 40%',
-      scrub: 1,
-    },
-  });
+  const liveVideo = document.querySelector('.live__video');
+  const liveContent = document.querySelector('.live__content');
 
-  gsap.from('.ownership__intro > *', {
-    opacity: 0,
-    y: 40,
-    stagger: 0.1,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.ownership__intro',
-      start: 'top 75%',
-      end: 'top 40%',
-      scrub: 1,
-    },
-  });
+  if (liveVideo) {
+    gsap.fromTo(liveVideo,
+      { scale: 1.12 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.live',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      }
+    );
+  }
 
-  /* ---- Lifestyle header + cards ---- */
-
-  gsap.from('.lifestyle__header > *', {
-    opacity: 0,
-    y: 40,
-    stagger: 0.1,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__header',
-      start: 'top 80%',
-      end: 'top 50%',
-      scrub: 1,
-    },
-  });
-
-  gsap.from('.lifestyle-card', {
-    opacity: 0,
-    y: 50,
-    stagger: 0.12,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__grid',
-      start: 'top 85%',
-      end: 'top 45%',
-      scrub: 1,
-    },
-  });
+  if (liveContent) {
+    gsap.from(liveContent.children, {
+      opacity: 0,
+      y: 50,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.live',
+        start: 'top 65%',
+        end: 'top 30%',
+        scrub: 1,
+      },
+    });
+  }
 
   /* ---- Store CTA ---- */
 
@@ -443,7 +491,7 @@
     },
   });
 
-  /* ---- Refresh on resize / image load ---- */
+  /* ---- Refresh on resize / media load ---- */
 
   window.addEventListener('resize', function () {
     ScrollTrigger.refresh();
@@ -453,9 +501,14 @@
     lenis.resize();
   });
 
-  document.querySelectorAll('img').forEach(function (img) {
-    if (!img.complete) {
-      img.addEventListener('load', function () {
+  document.querySelectorAll('img, video').forEach(function (el) {
+    if (el.tagName === 'IMG' && !el.complete) {
+      el.addEventListener('load', function () {
+        ScrollTrigger.refresh();
+      });
+    }
+    if (el.tagName === 'VIDEO') {
+      el.addEventListener('loadeddata', function () {
         ScrollTrigger.refresh();
       });
     }
