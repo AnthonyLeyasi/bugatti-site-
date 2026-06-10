@@ -1,6 +1,6 @@
 # AURION — Luxury Automotive Homepage
 
-A premium, immersive luxury hypercar brand homepage built with vanilla HTML, CSS, and JavaScript. Restructured to mirror the cinematic page flow and UX patterns of a modern ultra-luxury automotive site — full-screen video hero, horizontal model showcase, full-bleed scroll reveals, and minimal black-and-white aesthetic.
+A premium, immersive luxury hypercar brand homepage built with vanilla HTML, CSS, and JavaScript. Restructured to mirror the cinematic page flow and scroll behavior of [bugatti.com](https://www.bugatti.com) — Lenis smooth inertial scroll, GSAP ScrollTrigger pinning and parallax, horizontal model carousel driven by vertical scroll, and a minimal black-and-white aesthetic.
 
 ## Preview Locally
 
@@ -20,11 +20,12 @@ Enable **Settings → Pages → Deploy from branch → main** (or this PR branch
 
 ## Page Flow
 
-- **Hero** — Full-screen cinematic video with minimal bottom-aligned typography
-- **Brand Statement** — Large editorial copy block with generous whitespace
-- **Models (horizontal scroll)** — Snap-scroll showcase of Véloce, Nocturne, and Stratos
-- **Model Reveals** — Stacked full-bleed viewport sections with scroll-triggered zoom
+- **Hero (pinned)** — Full-screen cinematic video; text animates in while section pins
+- **Brand Statement** — Large editorial copy block with scroll-driven reveal
+- **Models (horizontal scroll)** — One car per viewport width; vertical scroll drives horizontal carousel; specs fade in per model
+- **Model Reveals** — Stacked full-bleed viewport sections with parallax zoom
 - **Bespoke (Sur Mesure)** — Split editorial block for atelier commissions
+- **Craftsmanship** — Split text + full-bleed image section
 - **Ownership** — Concierge, atelier access, and care programme pillars
 - **Lifestyle** — Grid of experiences and collaborations
 - **Store** — Minimal call-to-action
@@ -32,13 +33,15 @@ Enable **Settings → Pages → Deploy from branch → main** (or this PR branch
 
 ## Navigation
 
-Minimal transparent header: **Menu** (left), **AURION** wordmark (center), **Store** (right). Full-screen drawer with Models, Bespoke, Ownership, Lifestyle, and Store links.
+Minimal transparent header: **Menu** (hamburger, left), **AURION** wordmark (center), **Store** (right). Header becomes solid on scroll. Full-screen drawer with Models, Bespoke, Ownership, Lifestyle, and Store links.
 
 ## Stack
 
 - HTML5 semantic markup
-- CSS custom properties, Grid, Flexbox, scroll-snap
-- Vanilla JavaScript (Intersection Observer, horizontal scroll progress, nav drawer)
+- CSS custom properties, Grid, Flexbox
+- [Lenis](https://github.com/darkroomengineering/lenis) — smooth inertial scroll
+- [GSAP](https://gsap.com/) + ScrollTrigger — section pinning, parallax, horizontal scroll-jacking
+- Vanilla JavaScript (nav drawer, anchor navigation)
 - Google Fonts (Cormorant Garamond, IBM Plex Mono, Outfit)
 - Royalty-free media from [Pexels](https://www.pexels.com)
 

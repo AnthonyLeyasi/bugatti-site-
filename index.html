@@ -14,7 +14,10 @@
   <header class="site-header" id="header">
     <nav class="nav" aria-label="Main navigation">
       <button class="nav__menu" id="navMenu" aria-label="Open menu" aria-expanded="false">
-        Menu
+        <span class="nav__menu-icon" aria-hidden="true">
+          <span></span><span></span>
+        </span>
+        <span class="nav__menu-label">Menu</span>
       </button>
       <a href="#" class="nav__logo" aria-label="AURION home">AURION</a>
       <a href="#store" class="nav__store">Store</a>
@@ -35,37 +38,39 @@
   </header>
 
   <main>
-    <!-- Cinematic Hero -->
-    <section class="hero" id="hero" aria-label="Introduction">
-      <div class="hero__media">
-        <video
-          class="hero__video"
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
-        >
-          <source
-            src="https://videos.pexels.com/video-files/4484070/4484070-uhd_2560_1440_25fps.mp4"
-            type="video/mp4"
+    <!-- Pinned Hero -->
+    <section class="hero-pin" id="hero" aria-label="Introduction">
+      <div class="hero">
+        <div class="hero__media">
+          <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
           >
-        </video>
-        <div class="hero__overlay"></div>
-      </div>
-      <div class="hero__content reveal">
-        <p class="hero__caption">La Maison AURION</p>
-        <h1 class="hero__title">Beyond<br>Velocity</h1>
-        <a href="#models" class="text-link">Discover the collection</a>
-      </div>
-      <div class="hero__scroll-indicator" aria-hidden="true">
-        <span></span>
+            <source
+              src="https://videos.pexels.com/video-files/4484070/4484070-uhd_2560_1440_25fps.mp4"
+              type="video/mp4"
+            >
+          </video>
+          <div class="hero__overlay"></div>
+        </div>
+        <div class="hero__content">
+          <p class="hero__caption">La Maison AURION</p>
+          <h1 class="hero__title">Beyond<br>Velocity</h1>
+          <a href="#models" class="text-link">Discover the collection</a>
+        </div>
+        <div class="hero__scroll-indicator" aria-hidden="true">
+          <span></span>
+        </div>
       </div>
     </section>
 
     <!-- Brand Statement -->
-    <section class="statement" aria-label="Brand philosophy">
-      <div class="statement__inner reveal">
+    <section class="section-full statement" aria-label="Brand philosophy">
+      <div class="statement__inner">
         <p class="statement__text">
           The pinnacle of automotive engineering and ultra-luxury lifestyle.
           At AURION, we translate vision into singular pieces of personalized
@@ -74,67 +79,69 @@
       </div>
     </section>
 
-    <!-- Horizontal Model Showcase -->
-    <section class="models-scroll" id="models" aria-label="Model lineup">
-      <header class="models-scroll__header reveal">
-        <span class="label">Hyper Sports Cars</span>
-        <h2 class="display-md">The Collection</h2>
-      </header>
-      <div class="models-scroll__wrapper">
-        <div class="models-scroll__track" id="modelsTrack">
-          <article class="model-slide">
-            <div class="model-slide__media">
-              <img
-                src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="AURION Véloce hypercar in metallic silver"
-                loading="lazy"
-              >
-            </div>
-            <div class="model-slide__info">
-              <h3 class="model-slide__name">Véloce</h3>
-              <p class="model-slide__specs">1,480 HP · 248 MPH · Series I</p>
-              <a href="#veloce" class="text-link">Discover</a>
-            </div>
-          </article>
+    <!-- Horizontal Model Showcase (scroll-jacked) -->
+    <section class="models-hscroll" id="models" aria-label="Model lineup">
+      <div class="models-hscroll__inner">
+        <header class="models-hscroll__header">
+          <span class="label">Hyper Sports Cars</span>
+          <h2 class="display-md">The Collection</h2>
+        </header>
+        <div class="models-hscroll__viewport">
+          <div class="models-hscroll__track">
+            <article class="model-panel">
+              <div class="model-panel__media">
+                <img
+                  src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Véloce hypercar in metallic silver"
+                  loading="lazy"
+                >
+              </div>
+              <div class="model-panel__info">
+                <h3 class="model-panel__name">Véloce</h3>
+                <p class="model-panel__specs">1,480 HP · 248 MPH · Series I</p>
+                <a href="#veloce" class="text-link">Discover</a>
+              </div>
+            </article>
 
-          <article class="model-slide">
-            <div class="model-slide__media">
-              <img
-                src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="AURION Nocturne grand tourer in deep black"
-                loading="lazy"
-              >
-            </div>
-            <div class="model-slide__info">
-              <h3 class="model-slide__name">Nocturne</h3>
-              <p class="model-slide__specs">1,620 HP · 261 MPH · Flagship</p>
-              <a href="#nocturne" class="text-link">Discover</a>
-            </div>
-          </article>
+            <article class="model-panel">
+              <div class="model-panel__media">
+                <img
+                  src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Nocturne grand tourer in deep black"
+                  loading="lazy"
+                >
+              </div>
+              <div class="model-panel__info">
+                <h3 class="model-panel__name">Nocturne</h3>
+                <p class="model-panel__specs">1,620 HP · 261 MPH · Flagship</p>
+                <a href="#nocturne" class="text-link">Discover</a>
+              </div>
+            </article>
 
-          <article class="model-slide">
-            <div class="model-slide__media">
-              <img
-                src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="AURION Stratos limited edition in racing red"
-                loading="lazy"
-              >
-            </div>
-            <div class="model-slide__info">
-              <h3 class="model-slide__name">Stratos</h3>
-              <p class="model-slide__specs">1,750 HP · 275 MPH · Limited · 99 Units</p>
-              <a href="#stratos" class="text-link">Discover</a>
-            </div>
-          </article>
+            <article class="model-panel">
+              <div class="model-panel__media">
+                <img
+                  src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Stratos limited edition in racing red"
+                  loading="lazy"
+                >
+              </div>
+              <div class="model-panel__info">
+                <h3 class="model-panel__name">Stratos</h3>
+                <p class="model-panel__specs">1,750 HP · 275 MPH · Limited · 99 Units</p>
+                <a href="#stratos" class="text-link">Discover</a>
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="models-scroll__progress" aria-hidden="true">
-          <div class="models-scroll__progress-bar" id="modelsProgress"></div>
+        <div class="models-hscroll__progress" aria-hidden="true">
+          <div class="models-hscroll__progress-bar" id="modelsProgress"></div>
         </div>
       </div>
     </section>
 
     <!-- Full-bleed Model Reveals -->
-    <section class="model-reveal" id="veloce" aria-label="AURION Véloce">
+    <section class="model-reveal section-full" id="veloce" aria-label="AURION Véloce">
       <div class="model-reveal__media">
         <img
           src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -143,7 +150,7 @@
         >
         <div class="model-reveal__overlay"></div>
       </div>
-      <div class="model-reveal__content reveal">
+      <div class="model-reveal__content">
         <span class="label">Series I</span>
         <h2 class="display-lg">Véloce</h2>
         <p class="model-reveal__tagline">The purest expression of speed</p>
@@ -156,7 +163,7 @@
       </div>
     </section>
 
-    <section class="model-reveal model-reveal--alt" id="nocturne" aria-label="AURION Nocturne">
+    <section class="model-reveal model-reveal--alt section-full" id="nocturne" aria-label="AURION Nocturne">
       <div class="model-reveal__media">
         <img
           src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -165,7 +172,7 @@
         >
         <div class="model-reveal__overlay"></div>
       </div>
-      <div class="model-reveal__content reveal">
+      <div class="model-reveal__content">
         <span class="label">Flagship</span>
         <h2 class="display-lg">Nocturne</h2>
         <p class="model-reveal__tagline">Grand touring, reimagined</p>
@@ -178,7 +185,7 @@
       </div>
     </section>
 
-    <section class="model-reveal" id="stratos" aria-label="AURION Stratos">
+    <section class="model-reveal section-full" id="stratos" aria-label="AURION Stratos">
       <div class="model-reveal__media">
         <img
           src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920"
@@ -187,7 +194,7 @@
         >
         <div class="model-reveal__overlay"></div>
       </div>
-      <div class="model-reveal__content reveal">
+      <div class="model-reveal__content">
         <span class="label">Limited · 99 Units</span>
         <h2 class="display-lg">Stratos</h2>
         <p class="model-reveal__tagline">Track-born, road-refined</p>
@@ -200,9 +207,9 @@
       </div>
     </section>
 
-    <!-- Bespoke -->
-    <section class="feature-block" id="bespoke" aria-label="Bespoke commissions">
-      <div class="feature-block__media reveal">
+    <!-- Bespoke — split editorial -->
+    <section class="feature-block section-full" id="bespoke" aria-label="Bespoke commissions">
+      <div class="feature-block__media">
         <img
           src="https://images.pexels.com/photos/1149137/pexels-photo-1149137.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Artisan hands crafting a luxury automotive interior"
@@ -210,7 +217,7 @@
         >
         <div class="feature-block__overlay"></div>
       </div>
-      <div class="feature-block__content reveal">
+      <div class="feature-block__content">
         <span class="label">AURION Atelier</span>
         <h2 class="display-md">Sur Mesure</h2>
         <p class="feature-block__lead">
@@ -226,9 +233,30 @@
       </div>
     </section>
 
+    <!-- Craftsmanship — image-led split -->
+    <section class="craft-block section-full" aria-label="Craftsmanship">
+      <div class="craft-block__content">
+        <span class="label">Craftsmanship</span>
+        <h2 class="display-md">Every detail,<br>considered</h2>
+        <p class="craft-block__text">
+          Over 1,200 hours of artisan labour shape each AURION commission.
+          From hand-polished carbon fibre to precision-machined titanium,
+          every element is engineered and finished to a singular standard.
+        </p>
+        <a href="#bespoke" class="text-link">Explore the atelier</a>
+      </div>
+      <div class="craft-block__media">
+        <img
+          src="https://images.pexels.com/photos/3802507/pexels-photo-3802507.jpeg?auto=compress&cs=tinysrgb&w=1920"
+          alt="Close detail of luxury automotive craftsmanship"
+          loading="lazy"
+        >
+      </div>
+    </section>
+
     <!-- Ownership -->
-    <section class="ownership" id="ownership" aria-label="Ownership experience">
-      <div class="ownership__intro reveal">
+    <section class="ownership section-full" id="ownership" aria-label="Ownership experience">
+      <div class="ownership__intro">
         <span class="label">Ownership</span>
         <h2 class="display-md">A relationship<br>beyond the road</h2>
         <p>
@@ -238,7 +266,7 @@
         </p>
       </div>
       <div class="ownership__grid">
-        <article class="ownership-card reveal">
+        <article class="ownership-card">
           <span class="ownership-card__index">01</span>
           <h3 class="ownership-card__title">Private Concierge</h3>
           <p class="ownership-card__text">
@@ -246,7 +274,7 @@
             of your ownership journey — available around the clock.
           </p>
         </article>
-        <article class="ownership-card reveal">
+        <article class="ownership-card">
           <span class="ownership-card__index">02</span>
           <h3 class="ownership-card__title">Atelier Access</h3>
           <p class="ownership-card__text">
@@ -254,7 +282,7 @@
             Meet the artisans who will spend over 1,200 hours on your commission.
           </p>
         </article>
-        <article class="ownership-card reveal">
+        <article class="ownership-card">
           <span class="ownership-card__index">03</span>
           <h3 class="ownership-card__title">Care Programme</h3>
           <p class="ownership-card__text">
@@ -263,19 +291,19 @@
           </p>
         </article>
       </div>
-      <div class="ownership__cta reveal">
+      <div class="ownership__cta">
         <a href="mailto:concierge@aurion-hypercars.com" class="btn btn--outline">Contact Concierge</a>
       </div>
     </section>
 
     <!-- Lifestyle -->
     <section class="lifestyle" id="lifestyle" aria-label="AURION lifestyle">
-      <header class="lifestyle__header reveal">
+      <header class="lifestyle__header">
         <span class="label">Lifestyle</span>
         <h2 class="display-md">Beyond the automobile</h2>
       </header>
       <div class="lifestyle__grid">
-        <article class="lifestyle-card reveal">
+        <article class="lifestyle-card">
           <div class="lifestyle-card__media">
             <img
               src="https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=800"
@@ -289,7 +317,7 @@
             <a href="#store" class="text-link">Explore</a>
           </div>
         </article>
-        <article class="lifestyle-card reveal">
+        <article class="lifestyle-card">
           <div class="lifestyle-card__media">
             <img
               src="https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg?auto=compress&cs=tinysrgb&w=800"
@@ -303,7 +331,7 @@
             <a href="#store" class="text-link">Explore</a>
           </div>
         </article>
-        <article class="lifestyle-card reveal">
+        <article class="lifestyle-card">
           <div class="lifestyle-card__media">
             <img
               src="https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=800"
@@ -317,7 +345,7 @@
             <a href="#store" class="text-link">Explore</a>
           </div>
         </article>
-        <article class="lifestyle-card reveal">
+        <article class="lifestyle-card">
           <div class="lifestyle-card__media">
             <img
               src="https://images.pexels.com/photos/1719648/pexels-photo-1719648.jpeg?auto=compress&cs=tinysrgb&w=800"
@@ -335,8 +363,8 @@
     </section>
 
     <!-- Store -->
-    <section class="store" id="store" aria-label="AURION store">
-      <div class="store__inner reveal">
+    <section class="store section-full" id="store" aria-label="AURION store">
+      <div class="store__inner">
         <span class="label">Store</span>
         <h2 class="display-md">The AURION Collection</h2>
         <p class="store__text">
@@ -381,6 +409,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
