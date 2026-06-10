@@ -1,6 +1,6 @@
 /**
- * AURION — Bugatti-inspired immersive homepage
- * Lenis smooth scroll · GSAP ScrollTrigger · horizontal models
+ * BUGATTI — bugatti.com layout clone
+ * Lenis smooth scroll · GSAP ScrollTrigger · cinematic video heroes
  */
 
 (function () {
@@ -69,14 +69,15 @@
     }
   }
 
-  /* ---- Hero video autoplay ---- */
+  /* ---- Video autoplay (all data-video elements) ---- */
 
-  const heroVideo = document.querySelector('.hero__video');
-  if (heroVideo) {
-    heroVideo.play().catch(function () {
+  document.querySelectorAll('[data-video], video').forEach(function (video) {
+    video.muted = true;
+    video.playsInline = true;
+    video.play().catch(function () {
       /* Autoplay blocked — poster remains visible */
     });
-  }
+  });
 
   /* ---- Smooth anchor navigation ---- */
 
@@ -122,15 +123,16 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---- Lenis smooth scroll ---- */
+  /* ---- Lenis — heavy cinematic scroll feel ---- */
 
   lenis = new Lenis({
-    duration: 1.4,
+    duration: 1.8,
     easing: function (t) {
       return Math.min(1, 1.001 - Math.pow(2, -10 * t));
     },
     smoothWheel: true,
-    touchMultiplier: 1.5,
+    wheelMultiplier: 0.85,
+    touchMultiplier: 1.4,
   });
 
   lenis.on('scroll', function (e) {
@@ -163,44 +165,80 @@
 
   ScrollTrigger.defaults({ scroller: document.documentElement });
 
-  /* ---- Hero pin + text reveal ---- */
+  /* ---- Hero pin + centered text reveal ---- */
 
-  const heroContent = document.querySelector('.hero__content');
-  const heroCaption = document.querySelector('.hero__caption');
+  const heroSignature = document.querySelector('.hero__signature');
+  const heroEyebrow = document.querySelector('.hero__eyebrow');
   const heroTitle = document.querySelector('.hero__title');
   const heroCta = document.querySelector('.hero__content .text-link');
 
-  gsap.set([heroCaption, heroTitle, heroCta], { opacity: 0, y: 60 });
+  gsap.set([heroSignature, heroEyebrow, heroTitle, heroCta], { opacity: 0, y: 50 });
 
   const heroTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.hero-pin',
       start: 'top top',
-      end: '+=80%',
+      end: '+=100%',
       pin: '.hero',
-      scrub: 1,
+      scrub: 1.2,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
 
   heroTl
-    .to(heroCaption, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
-    .to(heroTitle, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.2')
-    .to(heroCta, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '-=0.25')
-    .to(heroContent, { y: -30, duration: 0.3, ease: 'power1.in' }, '+=0.2');
+    .to(heroSignature, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' })
+    .to(heroEyebrow, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.15')
+    .to(heroTitle, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '-=0.2')
+    .to(heroCta, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.25')
+    .to('.hero__content--center', { y: -20, duration: 0.3, ease: 'power1.in' }, '+=0.15');
+
+  /* ---- Video promo sections ---- */
+
+  document.querySelectorAll('.video-promo').forEach(function (section) {
+    const content = section.querySelector('.video-promo__content');
+    if (!content) return;
+
+    gsap.from(content.children, {
+      opacity: 0,
+      y: 60,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 65%',
+        end: 'top 25%',
+        scrub: 1,
+      },
+    });
+  });
 
   /* ---- Brand statement reveal ---- */
 
-  gsap.from('.statement__text', {
+  gsap.from('.statement__inner > *', {
     opacity: 0,
     y: 80,
-    duration: 1,
+    stagger: 0.12,
     ease: 'power2.out',
     scrollTrigger: {
       trigger: '.statement',
       start: 'top 70%',
       end: 'top 30%',
+      scrub: 1,
+    },
+  });
+
+  /* ---- Discover cards ---- */
+
+  gsap.from('.discover-card', {
+    opacity: 0,
+    y: 50,
+    stagger: 0.12,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.discover__grid',
+      start: 'top 80%',
+      end: 'top 45%',
       scrub: 1,
     },
   });
@@ -227,7 +265,7 @@
       scrollTrigger: {
         trigger: '.models-hscroll',
         pin: true,
-        scrub: 1,
+        scrub: 1.2,
         end: function () {
           return '+=' + getScrollAmount();
         },
@@ -260,15 +298,15 @@
     });
   }
 
-  /* ---- Model reveal sections (parallax + content reveal) ---- */
+  /* ---- Model reveal sections ---- */
 
   document.querySelectorAll('.model-reveal').forEach(function (section) {
-    const img = section.querySelector('.model-reveal__media img');
+    const media = section.querySelector('.model-reveal__media video, .model-reveal__media img');
     const content = section.querySelector('.model-reveal__content');
 
-    if (img) {
-      gsap.fromTo(img,
-        { scale: 1.15 },
+    if (media) {
+      gsap.fromTo(media,
+        { scale: 1.12 },
         {
           scale: 1,
           ease: 'none',
@@ -287,7 +325,6 @@
         opacity: 0,
         y: 50,
         stagger: 0.08,
-        duration: 0.6,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: section,
@@ -299,14 +336,14 @@
     }
   });
 
-  /* ---- Bespoke feature block ---- */
+  /* ---- Sur Mesure feature block ---- */
 
-  const featureMedia = document.querySelector('.feature-block__media img');
+  const featureMedia = document.querySelector('.feature-block__media video, .feature-block__media img');
   const featureContent = document.querySelector('.feature-block__content');
 
   if (featureMedia) {
     gsap.fromTo(featureMedia,
-      { scale: 1.1, x: -30 },
+      { scale: 1.1, x: -20 },
       {
         scale: 1,
         x: 0,
@@ -336,7 +373,7 @@
     });
   }
 
-  /* ---- Craftsmanship split block ---- */
+  /* ---- Heritage craftsmanship block ---- */
 
   const craftMedia = document.querySelector('.craft-block__media img');
   const craftContent = document.querySelector('.craft-block__content');
@@ -372,62 +409,6 @@
     });
   }
 
-  /* ---- Ownership cards stagger ---- */
-
-  gsap.from('.ownership-card', {
-    opacity: 0,
-    y: 60,
-    stagger: 0.15,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.ownership__grid',
-      start: 'top 80%',
-      end: 'top 40%',
-      scrub: 1,
-    },
-  });
-
-  gsap.from('.ownership__intro > *', {
-    opacity: 0,
-    y: 40,
-    stagger: 0.1,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.ownership__intro',
-      start: 'top 75%',
-      end: 'top 40%',
-      scrub: 1,
-    },
-  });
-
-  /* ---- Lifestyle header + cards ---- */
-
-  gsap.from('.lifestyle__header > *', {
-    opacity: 0,
-    y: 40,
-    stagger: 0.1,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__header',
-      start: 'top 80%',
-      end: 'top 50%',
-      scrub: 1,
-    },
-  });
-
-  gsap.from('.lifestyle-card', {
-    opacity: 0,
-    y: 50,
-    stagger: 0.12,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__grid',
-      start: 'top 85%',
-      end: 'top 45%',
-      scrub: 1,
-    },
-  });
-
   /* ---- Store CTA ---- */
 
   gsap.from('.store__inner > *', {
@@ -443,7 +424,7 @@
     },
   });
 
-  /* ---- Refresh on resize / image load ---- */
+  /* ---- Refresh on resize / media load ---- */
 
   window.addEventListener('resize', function () {
     ScrollTrigger.refresh();
@@ -453,9 +434,14 @@
     lenis.resize();
   });
 
-  document.querySelectorAll('img').forEach(function (img) {
-    if (!img.complete) {
-      img.addEventListener('load', function () {
+  document.querySelectorAll('img, video').forEach(function (el) {
+    if (el.tagName === 'IMG' && !el.complete) {
+      el.addEventListener('load', function () {
+        ScrollTrigger.refresh();
+      });
+    }
+    if (el.tagName === 'VIDEO') {
+      el.addEventListener('loadeddata', function () {
         ScrollTrigger.refresh();
       });
     }
