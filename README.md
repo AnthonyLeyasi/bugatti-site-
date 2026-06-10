@@ -1,6 +1,6 @@
 # AURION — Luxury Automotive Homepage
 
-A premium, full-screen luxury hypercar brand homepage built with vanilla HTML, CSS, and JavaScript. Features a cinematic video hero, smooth scroll animations, and a responsive dark aesthetic.
+A premium, immersive luxury hypercar brand homepage built with vanilla HTML, CSS, and JavaScript. Restructured to mirror the cinematic page flow and UX patterns of a modern ultra-luxury automotive site — full-screen video hero, horizontal model showcase, full-bleed scroll reveals, and minimal black-and-white aesthetic.
 
 ## Preview Locally
 
@@ -18,21 +18,28 @@ Open [http://localhost:8080](http://localhost:8080) in your browser.
 
 Enable **Settings → Pages → Deploy from branch → main** (or this PR branch) with root `/` to publish the site.
 
-## Sections
+## Page Flow
 
-- **Hero** — Full-screen video background with royalty-free Pexels footage
-- **Model Lineup** — Véloce, Nocturne, and Stratos hypercar models
-- **Craftsmanship** — Atelier story and artisan pillars
-- **Performance** — Animated stat counters and technical specifications
-- **Gallery** — Responsive image grid with hover captions
-- **Contact** — Private commission CTA
+- **Hero** — Full-screen cinematic video with minimal bottom-aligned typography
+- **Brand Statement** — Large editorial copy block with generous whitespace
+- **Models (horizontal scroll)** — Snap-scroll showcase of Véloce, Nocturne, and Stratos
+- **Model Reveals** — Stacked full-bleed viewport sections with scroll-triggered zoom
+- **Bespoke (Sur Mesure)** — Split editorial block for atelier commissions
+- **Ownership** — Concierge, atelier access, and care programme pillars
+- **Lifestyle** — Grid of experiences and collaborations
+- **Store** — Minimal call-to-action
+- **Footer** — Multi-column minimal footer with centered wordmark
+
+## Navigation
+
+Minimal transparent header: **Menu** (left), **AURION** wordmark (center), **Store** (right). Full-screen drawer with Models, Bespoke, Ownership, Lifestyle, and Store links.
 
 ## Stack
 
 - HTML5 semantic markup
-- CSS custom properties, Grid, Flexbox
-- Vanilla JavaScript (Intersection Observer, scroll animations)
-- Google Fonts (Cormorant Garamond + Outfit)
+- CSS custom properties, Grid, Flexbox, scroll-snap
+- Vanilla JavaScript (Intersection Observer, horizontal scroll progress, nav drawer)
+- Google Fonts (Cormorant Garamond, IBM Plex Mono, Outfit)
 - Royalty-free media from [Pexels](https://www.pexels.com)
 
 ## Brand
