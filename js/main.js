@@ -1,6 +1,6 @@
 /**
  * AURION — Bugatti-inspired immersive homepage
- * Lenis smooth scroll · GSAP ScrollTrigger · horizontal models
+ * Lenis smooth scroll · GSAP ScrollTrigger · horizontal models · multi-slide hero
  */
 
 (function () {
@@ -11,9 +11,37 @@
   const navClose = document.getElementById('navClose');
   const navDrawer = document.getElementById('navDrawer');
   const modelsProgress = document.getElementById('modelsProgress');
+  const heroProgress = document.getElementById('heroProgress');
+  const announcement = document.getElementById('announcement');
+  const announceClose = document.getElementById('announceClose');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let lenis = null;
+
+  /* ---- Announcement banner ---- */
+
+  function initAnnouncement() {
+    const dismissed = sessionStorage.getItem('aurion-announce-dismissed');
+
+    if (dismissed === 'true') {
+      document.body.classList.remove('announcement-visible');
+      if (announcement) announcement.classList.add('hidden');
+      return;
+    }
+
+    document.body.classList.add('announcement-visible');
+
+    if (announceClose && announcement) {
+      announceClose.addEventListener('click', function () {
+        announcement.classList.add('hidden');
+        document.body.classList.remove('announcement-visible');
+        sessionStorage.setItem('aurion-announce-dismissed', 'true');
+        ScrollTrigger.refresh();
+      });
+    }
+  }
+
+  initAnnouncement();
 
   /* ---- Nav drawer ---- */
 
@@ -69,14 +97,17 @@
     }
   }
 
-  /* ---- Hero video autoplay ---- */
+  /* ---- Video autoplay ---- */
 
-  const heroVideo = document.querySelector('.hero__video');
-  if (heroVideo) {
-    heroVideo.play().catch(function () {
-      /* Autoplay blocked — poster remains visible */
+  function playVideos() {
+    document.querySelectorAll('video').forEach(function (video) {
+      video.play().catch(function () {
+        /* Autoplay blocked — poster remains visible */
+      });
     });
   }
+
+  playVideos();
 
   /* ---- Smooth anchor navigation ---- */
 
@@ -91,18 +122,39 @@
       e.preventDefault();
 
       if (lenis) {
-        lenis.scrollTo(target, { offset: -header.offsetHeight });
+        lenis.scrollTo(target, { offset: -(header.offsetHeight + getAnnouncementHeight()) });
       } else {
-        const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight - getAnnouncementHeight();
         window.scrollTo({ top: top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
     });
   });
 
+  function getAnnouncementHeight() {
+    if (!document.body.classList.contains('announcement-visible')) return 0;
+    return announcement ? announcement.offsetHeight : 0;
+  }
+
+  /* ---- Hero slide video management ---- */
+
+  function setActiveHeroSlide(index) {
+    const slides = document.querySelectorAll('.hero-slide');
+    slides.forEach(function (slide, i) {
+      const video = slide.querySelector('.hero-slide__video');
+      if (i === index) {
+        slide.classList.add('hero-slide--active');
+        if (video) video.play().catch(function () {});
+      } else {
+        slide.classList.remove('hero-slide--active');
+        if (video) video.pause();
+      }
+    });
+  }
+
   /* ---- Reduced motion fallback ---- */
 
   if (prefersReducedMotion || typeof gsap === 'undefined' || typeof Lenis === 'undefined') {
-    document.querySelectorAll('.hero__content > *').forEach(function (el) {
+    document.querySelectorAll('.hero-slide__content > *').forEach(function (el) {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -110,6 +162,11 @@
     document.querySelectorAll('.model-panel__info').forEach(function (el) {
       el.style.opacity = '1';
       el.style.transform = 'none';
+    });
+
+    document.querySelectorAll('.hero-slide').forEach(function (slide, i) {
+      slide.style.opacity = i === 0 ? '1' : '0';
+      slide.style.visibility = i === 0 ? 'visible' : 'hidden';
     });
 
     window.addEventListener('scroll', function () {
@@ -163,32 +220,89 @@
 
   ScrollTrigger.defaults({ scroller: document.documentElement });
 
-  /* ---- Hero pin + text reveal ---- */
+  /* ---- Multi-slide pinned hero ---- */
 
-  const heroContent = document.querySelector('.hero__content');
-  const heroCaption = document.querySelector('.hero__caption');
-  const heroTitle = document.querySelector('.hero__title');
-  const heroCta = document.querySelector('.hero__content .text-link');
+  const heroSlides = gsap.utils.toArray('.hero-slide');
+  const slideCount = heroSlides.length;
 
-  gsap.set([heroCaption, heroTitle, heroCta], { opacity: 0, y: 60 });
+  if (slideCount) {
+    heroSlides.forEach(function (slide, i) {
+      const content = slide.querySelector('.hero-slide__content');
+      const children = content ? content.children : [];
 
-  const heroTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.hero-pin',
-      start: 'top top',
-      end: '+=80%',
-      pin: '.hero',
-      scrub: 1,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
+      if (i === 0) {
+        gsap.set(children, { opacity: 0, y: 50 });
+      } else {
+        gsap.set(slide, { opacity: 0 });
+        gsap.set(children, { opacity: 0, y: 40 });
+      }
+    });
 
-  heroTl
-    .to(heroCaption, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
-    .to(heroTitle, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.2')
-    .to(heroCta, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '-=0.25')
-    .to(heroContent, { y: -30, duration: 0.3, ease: 'power1.in' }, '+=0.2');
+    const heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.hero-pin',
+        start: 'top top',
+        end: function () {
+          return '+=' + (window.innerHeight * slideCount * 0.85);
+        },
+        pin: '.hero-stories',
+        scrub: 1,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: function (self) {
+          if (heroProgress) {
+            heroProgress.style.width = (self.progress * 100) + '%';
+          }
+
+          const slideProgress = self.progress * slideCount;
+          const activeIndex = Math.min(slideCount - 1, Math.floor(slideProgress));
+          setActiveHeroSlide(activeIndex);
+        },
+      },
+    });
+
+    heroSlides.forEach(function (slide, i) {
+      const content = slide.querySelector('.hero-slide__content');
+      const children = content ? gsap.utils.toArray(content.children) : [];
+      const segmentStart = i / slideCount;
+      const segmentEnd = (i + 1) / slideCount;
+      const segmentDuration = 1 / slideCount;
+
+      if (i > 0) {
+        heroTl.to(slide, {
+          opacity: 1,
+          duration: segmentDuration * 0.25,
+          ease: 'power1.inOut',
+        }, segmentStart);
+      }
+
+      heroTl.to(children, {
+        opacity: 1,
+        y: 0,
+        stagger: 0.04,
+        duration: segmentDuration * 0.35,
+        ease: 'power2.out',
+      }, segmentStart + segmentDuration * 0.1);
+
+      if (i < slideCount - 1) {
+        heroTl.to(children, {
+          opacity: 0,
+          y: -30,
+          stagger: 0.03,
+          duration: segmentDuration * 0.2,
+          ease: 'power1.in',
+        }, segmentEnd - segmentDuration * 0.25);
+
+        heroTl.to(slide, {
+          opacity: 0,
+          duration: segmentDuration * 0.2,
+          ease: 'power1.inOut',
+        }, segmentEnd - segmentDuration * 0.15);
+      }
+    });
+
+    setActiveHeroSlide(0);
+  }
 
   /* ---- Brand statement reveal ---- */
 
@@ -201,6 +315,21 @@
       trigger: '.statement',
       start: 'top 70%',
       end: 'top 30%',
+      scrub: 1,
+    },
+  });
+
+  /* ---- Discovery grid ---- */
+
+  gsap.from('.discovery-card', {
+    opacity: 0,
+    y: 60,
+    stagger: 0.1,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.discovery__grid',
+      start: 'top 80%',
+      end: 'top 40%',
       scrub: 1,
     },
   });
@@ -260,48 +389,9 @@
     });
   }
 
-  /* ---- Model reveal sections (parallax + content reveal) ---- */
-
-  document.querySelectorAll('.model-reveal').forEach(function (section) {
-    const img = section.querySelector('.model-reveal__media img');
-    const content = section.querySelector('.model-reveal__content');
-
-    if (img) {
-      gsap.fromTo(img,
-        { scale: 1.15 },
-        {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        }
-      );
-    }
-
-    if (content) {
-      gsap.from(content.children, {
-        opacity: 0,
-        y: 50,
-        stagger: 0.08,
-        duration: 0.6,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 60%',
-          end: 'top 25%',
-          scrub: 1,
-        },
-      });
-    }
-  });
-
   /* ---- Bespoke feature block ---- */
 
-  const featureMedia = document.querySelector('.feature-block__media img');
+  const featureMedia = document.querySelector('.feature-block__video') || document.querySelector('.feature-block__media img');
   const featureContent = document.querySelector('.feature-block__content');
 
   if (featureMedia) {
@@ -372,61 +462,56 @@
     });
   }
 
-  /* ---- Ownership cards stagger ---- */
+  /* ---- Careers ---- */
 
-  gsap.from('.ownership-card', {
-    opacity: 0,
-    y: 60,
-    stagger: 0.15,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.ownership__grid',
-      start: 'top 80%',
-      end: 'top 40%',
-      scrub: 1,
-    },
-  });
-
-  gsap.from('.ownership__intro > *', {
+  gsap.from('.careers__inner > *', {
     opacity: 0,
     y: 40,
     stagger: 0.1,
     ease: 'power2.out',
     scrollTrigger: {
-      trigger: '.ownership__intro',
-      start: 'top 75%',
-      end: 'top 40%',
+      trigger: '.careers',
+      start: 'top 70%',
+      end: 'top 35%',
       scrub: 1,
     },
   });
 
-  /* ---- Lifestyle header + cards ---- */
+  /* ---- AURION Live ---- */
 
-  gsap.from('.lifestyle__header > *', {
-    opacity: 0,
-    y: 40,
-    stagger: 0.1,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__header',
-      start: 'top 80%',
-      end: 'top 50%',
-      scrub: 1,
-    },
-  });
+  const liveVideo = document.querySelector('.live__video');
+  const liveContent = document.querySelector('.live__content');
 
-  gsap.from('.lifestyle-card', {
-    opacity: 0,
-    y: 50,
-    stagger: 0.12,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.lifestyle__grid',
-      start: 'top 85%',
-      end: 'top 45%',
-      scrub: 1,
-    },
-  });
+  if (liveVideo) {
+    gsap.fromTo(liveVideo,
+      { scale: 1.15 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.live',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      }
+    );
+  }
+
+  if (liveContent) {
+    gsap.from(liveContent.children, {
+      opacity: 0,
+      y: 50,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.live',
+        start: 'top 60%',
+        end: 'top 25%',
+        scrub: 1,
+      },
+    });
+  }
 
   /* ---- Store CTA ---- */
 

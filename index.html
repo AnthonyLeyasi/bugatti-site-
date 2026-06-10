@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="announcement" id="announcement" role="region" aria-label="Announcement">
+    <p class="announcement__text">
+      <span class="announcement__label">Are you ready for a new adventure?</span>
+      We are hiring. <a href="#careers" class="announcement__link">Explore our opportunities</a>
+    </p>
+    <button class="announcement__close" id="announceClose" aria-label="Dismiss announcement">&times;</button>
+  </div>
+
   <header class="site-header" id="header">
     <nav class="nav" aria-label="Main navigation">
       <button class="nav__menu" id="navMenu" aria-label="Open menu" aria-expanded="false">
@@ -27,10 +35,11 @@
       <div class="nav-drawer__inner">
         <button class="nav-drawer__close" id="navClose" aria-label="Close menu">&times;</button>
         <ul class="nav-drawer__links">
+          <li><a href="#maison">La Maison</a></li>
           <li><a href="#models">Models</a></li>
-          <li><a href="#bespoke">Bespoke</a></li>
-          <li><a href="#ownership">Ownership</a></li>
-          <li><a href="#lifestyle">Lifestyle</a></li>
+          <li><a href="#bespoke">Sur Mesure</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="#live">AURION Live</a></li>
           <li><a href="#store">Store</a></li>
         </ul>
       </div>
@@ -38,44 +47,107 @@
   </header>
 
   <main>
-    <!-- Pinned Hero -->
+    <!-- Multi-slide pinned hero (scroll-driven stories) -->
     <section class="hero-pin" id="hero" aria-label="Introduction">
-      <div class="hero">
-        <div class="hero__media">
-          <video
-            class="hero__video"
-            autoplay
-            muted
-            loop
-            playsinline
-            poster="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          >
-            <source
-              src="https://videos.pexels.com/video-files/4484070/4484070-uhd_2560_1440_25fps.mp4"
-              type="video/mp4"
-            >
-          </video>
-          <div class="hero__overlay"></div>
+      <div class="hero-stories">
+        <article class="hero-slide hero-slide--active" data-slide="0">
+          <div class="hero-slide__media">
+            <video class="hero-slide__video" autoplay muted loop playsinline
+              poster="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920">
+              <source src="https://videos.pexels.com/video-files/4484070/4484070-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="hero-slide__overlay"></div>
+          </div>
+          <div class="hero-slide__content">
+            <p class="hero-slide__eyebrow">Honoring the legend</p>
+            <h1 class="hero-slide__title">Witness<br>the icon</h1>
+            <a href="#history" class="text-link">Discover the story</a>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="1">
+          <div class="hero-slide__media">
+            <video class="hero-slide__video" muted loop playsinline
+              poster="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920">
+              <source src="https://videos.pexels.com/video-files/3045163/3045163-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="hero-slide__overlay"></div>
+          </div>
+          <div class="hero-slide__content">
+            <p class="hero-slide__eyebrow">Programme Solitaire</p>
+            <h1 class="hero-slide__title">Rooted in tradition.<br>Built to leave a legacy.</h1>
+            <a href="#bespoke" class="text-link">Discover the programme</a>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="2">
+          <div class="hero-slide__media">
+            <video class="hero-slide__video" muted loop playsinline
+              poster="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920">
+              <source src="https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="hero-slide__overlay"></div>
+          </div>
+          <div class="hero-slide__content">
+            <p class="hero-slide__eyebrow">La Maison AURION</p>
+            <h1 class="hero-slide__title">Beyond<br>Velocity</h1>
+            <a href="#models" class="text-link">Discover the collection</a>
+          </div>
+        </article>
+
+        <div class="hero-stories__progress" aria-hidden="true">
+          <span class="hero-stories__progress-bar" id="heroProgress"></span>
         </div>
-        <div class="hero__content">
-          <p class="hero__caption">La Maison AURION</p>
-          <h1 class="hero__title">Beyond<br>Velocity</h1>
-          <a href="#models" class="text-link">Discover the collection</a>
-        </div>
-        <div class="hero__scroll-indicator" aria-hidden="true">
-          <span></span>
-        </div>
+      </div>
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <span></span>
       </div>
     </section>
 
     <!-- Brand Statement -->
-    <section class="section-full statement" aria-label="Brand philosophy">
+    <section class="section-full statement" id="maison" aria-label="Brand philosophy">
       <div class="statement__inner">
         <p class="statement__text">
           The pinnacle of automotive engineering and ultra-luxury lifestyle.
           At AURION, we translate vision into singular pieces of personalized
           automotive art — rooted in tradition, built to leave a legacy.
         </p>
+      </div>
+    </section>
+
+    <!-- Discovery navigation grid -->
+    <section class="discovery" id="discover" aria-label="Discover AURION">
+      <div class="discovery__grid">
+        <a href="#maison" class="discovery-card">
+          <div class="discovery-card__media">
+            <img src="https://images.pexels.com/photos/3802507/pexels-photo-3802507.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy">
+          </div>
+          <h2 class="discovery-card__title">La Maison AURION</h2>
+        </a>
+        <a href="#models" class="discovery-card">
+          <div class="discovery-card__media">
+            <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy">
+          </div>
+          <h2 class="discovery-card__title">Discover AURION</h2>
+        </a>
+        <a href="#history" class="discovery-card">
+          <div class="discovery-card__media">
+            <img src="https://images.pexels.com/photos/1149137/pexels-photo-1149137.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy">
+          </div>
+          <h2 class="discovery-card__title">Our History</h2>
+        </a>
+        <a href="#careers" class="discovery-card">
+          <div class="discovery-card__media">
+            <img src="https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy">
+          </div>
+          <h2 class="discovery-card__title">Careers at AURION</h2>
+        </a>
+        <a href="#models" class="discovery-card discovery-card--wide">
+          <div class="discovery-card__media">
+            <img src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" loading="lazy">
+          </div>
+          <h2 class="discovery-card__title">Our Hyper Sports Cars</h2>
+        </a>
       </div>
     </section>
 
@@ -88,48 +160,81 @@
         </header>
         <div class="models-hscroll__viewport">
           <div class="models-hscroll__track">
-            <article class="model-panel">
+            <article class="model-panel" id="veloce">
               <div class="model-panel__media">
-                <img
-                  src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
-                  alt="AURION Véloce hypercar in metallic silver"
-                  loading="lazy"
-                >
+                <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Véloce hypercar in metallic silver" loading="lazy">
               </div>
               <div class="model-panel__info">
+                <p class="model-panel__tagline">Timeless elegance and speed</p>
                 <h3 class="model-panel__name">Véloce</h3>
                 <p class="model-panel__specs">1,480 HP · 248 MPH · Series I</p>
                 <a href="#veloce" class="text-link">Discover</a>
               </div>
             </article>
 
-            <article class="model-panel">
+            <article class="model-panel" id="nocturne">
               <div class="model-panel__media">
-                <img
-                  src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920"
-                  alt="AURION Nocturne grand tourer in deep black"
-                  loading="lazy"
-                >
+                <img src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Nocturne grand tourer in deep black" loading="lazy">
               </div>
               <div class="model-panel__info">
+                <p class="model-panel__tagline">Inspired by a legendary wind</p>
                 <h3 class="model-panel__name">Nocturne</h3>
                 <p class="model-panel__specs">1,620 HP · 261 MPH · Flagship</p>
                 <a href="#nocturne" class="text-link">Discover</a>
               </div>
             </article>
 
-            <article class="model-panel">
+            <article class="model-panel" id="stratos">
               <div class="model-panel__media">
-                <img
-                  src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920"
-                  alt="AURION Stratos limited edition in racing red"
-                  loading="lazy"
-                >
+                <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Stratos limited edition in racing red" loading="lazy">
               </div>
               <div class="model-panel__info">
+                <p class="model-panel__tagline">La Pur Sang Des Automobiles</p>
                 <h3 class="model-panel__name">Stratos</h3>
                 <p class="model-panel__specs">1,750 HP · 275 MPH · Limited · 99 Units</p>
                 <a href="#stratos" class="text-link">Discover</a>
+              </div>
+            </article>
+
+            <article class="model-panel" id="apex">
+              <div class="model-panel__media">
+                <img src="https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Apex on a racetrack" loading="lazy">
+              </div>
+              <div class="model-panel__info">
+                <p class="model-panel__tagline">Facets Of Performance</p>
+                <h3 class="model-panel__name">Apex</h3>
+                <p class="model-panel__specs">1,850 HP · 280 MPH · Track Series</p>
+                <a href="#apex" class="text-link">Discover</a>
+              </div>
+            </article>
+
+            <article class="model-panel" id="atelier">
+              <div class="model-panel__media">
+                <img src="https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Atelier One coachbuilt hypercar" loading="lazy">
+              </div>
+              <div class="model-panel__info">
+                <p class="model-panel__tagline">Modern Coachbuilding At Its Best</p>
+                <h3 class="model-panel__name">Atelier One</h3>
+                <p class="model-panel__specs">Bespoke · One-of-One · Coachbuilt</p>
+                <a href="#bespoke" class="text-link">Discover</a>
+              </div>
+            </article>
+
+            <article class="model-panel" id="heritage">
+              <div class="model-panel__media">
+                <img src="https://images.pexels.com/photos/1719648/pexels-photo-1719648.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                  alt="AURION Heritage edition hypercar" loading="lazy">
+              </div>
+              <div class="model-panel__info">
+                <p class="model-panel__tagline">Reminiscence Of An Icon</p>
+                <h3 class="model-panel__name">Heritage</h3>
+                <p class="model-panel__specs">Homage Edition · 25 Units · Sold Out</p>
+                <a href="#history" class="text-link">Discover</a>
               </div>
             </article>
           </div>
@@ -140,225 +245,76 @@
       </div>
     </section>
 
-    <!-- Full-bleed Model Reveals -->
-    <section class="model-reveal section-full" id="veloce" aria-label="AURION Véloce">
-      <div class="model-reveal__media">
-        <img
-          src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt=""
-          loading="lazy"
-        >
-        <div class="model-reveal__overlay"></div>
-      </div>
-      <div class="model-reveal__content">
-        <span class="label">Series I</span>
-        <h2 class="display-lg">Véloce</h2>
-        <p class="model-reveal__tagline">The purest expression of speed</p>
-        <dl class="model-reveal__stats">
-          <div><dt>Power</dt><dd>1,480 HP</dd></div>
-          <div><dt>0–60</dt><dd>2.4 sec</dd></div>
-          <div><dt>Top Speed</dt><dd>248 MPH</dd></div>
-        </dl>
-        <a href="#ownership" class="text-link">Configure yours</a>
-      </div>
-    </section>
-
-    <section class="model-reveal model-reveal--alt section-full" id="nocturne" aria-label="AURION Nocturne">
-      <div class="model-reveal__media">
-        <img
-          src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt=""
-          loading="lazy"
-        >
-        <div class="model-reveal__overlay"></div>
-      </div>
-      <div class="model-reveal__content">
-        <span class="label">Flagship</span>
-        <h2 class="display-lg">Nocturne</h2>
-        <p class="model-reveal__tagline">Grand touring, reimagined</p>
-        <dl class="model-reveal__stats">
-          <div><dt>Power</dt><dd>1,620 HP</dd></div>
-          <div><dt>0–60</dt><dd>2.1 sec</dd></div>
-          <div><dt>Top Speed</dt><dd>261 MPH</dd></div>
-        </dl>
-        <a href="#ownership" class="text-link">Configure yours</a>
-      </div>
-    </section>
-
-    <section class="model-reveal section-full" id="stratos" aria-label="AURION Stratos">
-      <div class="model-reveal__media">
-        <img
-          src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt=""
-          loading="lazy"
-        >
-        <div class="model-reveal__overlay"></div>
-      </div>
-      <div class="model-reveal__content">
-        <span class="label">Limited · 99 Units</span>
-        <h2 class="display-lg">Stratos</h2>
-        <p class="model-reveal__tagline">Track-born, road-refined</p>
-        <dl class="model-reveal__stats">
-          <div><dt>Power</dt><dd>1,750 HP</dd></div>
-          <div><dt>0–60</dt><dd>1.9 sec</dd></div>
-          <div><dt>Top Speed</dt><dd>275 MPH</dd></div>
-        </dl>
-        <a href="#ownership" class="text-link">Configure yours</a>
-      </div>
-    </section>
-
-    <!-- Bespoke — split editorial -->
+    <!-- Bespoke — Sur Mesure -->
     <section class="feature-block section-full" id="bespoke" aria-label="Bespoke commissions">
       <div class="feature-block__media">
-        <img
-          src="https://images.pexels.com/photos/1149137/pexels-photo-1149137.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Artisan hands crafting a luxury automotive interior"
-          loading="lazy"
-        >
+        <video class="feature-block__video" autoplay muted loop playsinline
+          poster="https://images.pexels.com/photos/1149137/pexels-photo-1149137.jpeg?auto=compress&cs=tinysrgb&w=1920">
+          <source src="https://videos.pexels.com/video-files/3760063/3760063-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
         <div class="feature-block__overlay"></div>
       </div>
       <div class="feature-block__content">
-        <span class="label">AURION Atelier</span>
-        <h2 class="display-md">Sur Mesure</h2>
+        <span class="label">AURION Sur Mesure</span>
+        <h2 class="display-md">The pinnacle of automotive engineering and ultra-luxury lifestyle.</h2>
         <p class="feature-block__lead">
           At AURION, we translate our customers' visions to create unique
           pieces of personalized automotive art. No two vehicles are identical.
         </p>
-        <p class="feature-block__text">
-          Owners collaborate directly with our design council — hand-stitched
-          Alcantara, aerospace-grade titanium, and bespoke paint formulations
-          developed exclusively for each commission.
-        </p>
-        <a href="#ownership" class="text-link">Learn more about Sur Mesure</a>
+        <a href="#bespoke" class="text-link">Learn more about Sur Mesure</a>
       </div>
     </section>
 
-    <!-- Craftsmanship — image-led split -->
-    <section class="craft-block section-full" aria-label="Craftsmanship">
+    <!-- Heritage & Craftsmanship -->
+    <section class="craft-block section-full" id="history" aria-label="Heritage and craftsmanship">
       <div class="craft-block__content">
-        <span class="label">Craftsmanship</span>
+        <span class="label">Heritage, Craftsmanship and Innovation</span>
         <h2 class="display-md">Every detail,<br>considered</h2>
         <p class="craft-block__text">
           Over 1,200 hours of artisan labour shape each AURION commission.
           From hand-polished carbon fibre to precision-machined titanium,
-          every element is engineered and finished to a singular standard.
+          every element is engineered and finished to a singular standard —
+          a living testament to over a century of automotive artistry.
         </p>
-        <a href="#bespoke" class="text-link">Explore the atelier</a>
+        <a href="#maison" class="text-link">Explore our history</a>
       </div>
       <div class="craft-block__media">
-        <img
-          src="https://images.pexels.com/photos/3802507/pexels-photo-3802507.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Close detail of luxury automotive craftsmanship"
-          loading="lazy"
-        >
+        <img src="https://images.pexels.com/photos/3802507/pexels-photo-3802507.jpeg?auto=compress&cs=tinysrgb&w=1920"
+          alt="Close detail of luxury automotive craftsmanship" loading="lazy">
       </div>
     </section>
 
-    <!-- Ownership -->
-    <section class="ownership section-full" id="ownership" aria-label="Ownership experience">
-      <div class="ownership__intro">
-        <span class="label">Ownership</span>
-        <h2 class="display-md">A relationship<br>beyond the road</h2>
-        <p>
-          Every AURION owner enters an exclusive circle — with dedicated
-          concierge service, global atelier access, and bespoke care programmes
-          designed around your collection.
+    <!-- Careers -->
+    <section class="careers section-full" id="careers" aria-label="Careers at AURION">
+      <div class="careers__inner">
+        <span class="label">Careers</span>
+        <h2 class="display-md">Shape the extraordinary</h2>
+        <p class="careers__text">
+          Join a team of artisans, engineers, and visionaries at the forefront
+          of ultra-luxury automotive innovation. From our Geneva atelier to
+          our engineering studios, we seek those who refuse to compromise.
         </p>
-      </div>
-      <div class="ownership__grid">
-        <article class="ownership-card">
-          <span class="ownership-card__index">01</span>
-          <h3 class="ownership-card__title">Private Concierge</h3>
-          <p class="ownership-card__text">
-            A dedicated liaison for commissioning, delivery, and every detail
-            of your ownership journey — available around the clock.
-          </p>
-        </article>
-        <article class="ownership-card">
-          <span class="ownership-card__index">02</span>
-          <h3 class="ownership-card__title">Atelier Access</h3>
-          <p class="ownership-card__text">
-            Visit our Geneva atelier to witness your vehicle take shape.
-            Meet the artisans who will spend over 1,200 hours on your commission.
-          </p>
-        </article>
-        <article class="ownership-card">
-          <span class="ownership-card__index">03</span>
-          <h3 class="ownership-card__title">Care Programme</h3>
-          <p class="ownership-card__text">
-            White-glove maintenance, seasonal storage, and track-day support —
-            preserving performance and provenance for generations.
-          </p>
-        </article>
-      </div>
-      <div class="ownership__cta">
-        <a href="mailto:concierge@aurion-hypercars.com" class="btn btn--outline">Contact Concierge</a>
+        <a href="mailto:careers@aurion-hypercars.com" class="btn btn--outline">Explore opportunities</a>
       </div>
     </section>
 
-    <!-- Lifestyle -->
-    <section class="lifestyle" id="lifestyle" aria-label="AURION lifestyle">
-      <header class="lifestyle__header">
-        <span class="label">Lifestyle</span>
-        <h2 class="display-md">Beyond the automobile</h2>
-      </header>
-      <div class="lifestyle__grid">
-        <article class="lifestyle-card">
-          <div class="lifestyle-card__media">
-            <img
-              src="https://images.pexels.com/photos/2449454/pexels-photo-2449454.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Luxury sports car on a mountain road at dusk"
-              loading="lazy"
-            >
-          </div>
-          <div class="lifestyle-card__body">
-            <h3 class="lifestyle-card__title">Grand Tours</h3>
-            <p>Curated driving experiences across Europe's most storied routes.</p>
-            <a href="#store" class="text-link">Explore</a>
-          </div>
-        </article>
-        <article class="lifestyle-card">
-          <div class="lifestyle-card__media">
-            <img
-              src="https://images.pexels.com/photos/919073/pexels-photo-919073.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Sports car interior with premium leather"
-              loading="lazy"
-            >
-          </div>
-          <div class="lifestyle-card__body">
-            <h3 class="lifestyle-card__title">Atelier Collection</h3>
-            <p>Leather goods, timepieces, and accessories from our Geneva workshop.</p>
-            <a href="#store" class="text-link">Explore</a>
-          </div>
-        </article>
-        <article class="lifestyle-card">
-          <div class="lifestyle-card__media">
-            <img
-              src="https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Hypercar on a racetrack"
-              loading="lazy"
-            >
-          </div>
-          <div class="lifestyle-card__body">
-            <h3 class="lifestyle-card__title">Track Programme</h3>
-            <p>Private circuit sessions with factory drivers and engineers.</p>
-            <a href="#store" class="text-link">Explore</a>
-          </div>
-        </article>
-        <article class="lifestyle-card">
-          <div class="lifestyle-card__media">
-            <img
-              src="https://images.pexels.com/photos/1719648/pexels-photo-1719648.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Close-up of a high-performance car wheel"
-              loading="lazy"
-            >
-          </div>
-          <div class="lifestyle-card__body">
-            <h3 class="lifestyle-card__title">Collaborations</h3>
-            <p>Limited partnerships with master craftsmen across art and design.</p>
-            <a href="#store" class="text-link">Explore</a>
-          </div>
-        </article>
+    <!-- AURION Live -->
+    <section class="live section-full" id="live" aria-label="AURION Live">
+      <div class="live__media">
+        <video class="live__video" autoplay muted loop playsinline
+          poster="https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=1920">
+          <source src="https://videos.pexels.com/video-files/3130182/3130182-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="live__overlay"></div>
+      </div>
+      <div class="live__content">
+        <span class="label">AURION Live</span>
+        <h2 class="display-md">Experience the atelier</h2>
+        <p class="live__text">
+          Step inside our Geneva atelier — witness commissions take shape,
+          meet the artisans, and immerse yourself in the world of AURION.
+        </p>
+        <a href="mailto:concierge@aurion-hypercars.com" class="text-link">Request a private viewing</a>
       </div>
     </section>
 
@@ -384,22 +340,24 @@
           <a href="#veloce">Véloce</a>
           <a href="#nocturne">Nocturne</a>
           <a href="#stratos">Stratos</a>
+          <a href="#apex">Apex</a>
         </nav>
       </div>
       <div class="footer__col">
         <h4 class="footer__heading">Maison</h4>
         <nav aria-label="Footer maison">
+          <a href="#maison">La Maison</a>
           <a href="#bespoke">Sur Mesure</a>
-          <a href="#ownership">Ownership</a>
-          <a href="#lifestyle">Lifestyle</a>
+          <a href="#history">History</a>
+          <a href="#live">AURION Live</a>
         </nav>
       </div>
       <div class="footer__col">
         <h4 class="footer__heading">Connect</h4>
         <nav aria-label="Footer connect">
           <a href="mailto:concierge@aurion-hypercars.com">Concierge</a>
-          <a href="mailto:store@aurion-hypercars.com">Store</a>
-          <a href="#hero">Newsletter</a>
+          <a href="#careers">Careers</a>
+          <a href="#store">Store</a>
         </nav>
       </div>
     </div>
