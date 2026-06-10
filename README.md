@@ -1,6 +1,8 @@
-# AURION — Luxury Automotive Homepage
+# BUGATTI — Cinematic Homepage Clone
 
-A premium, immersive luxury hypercar brand homepage built with vanilla HTML, CSS, and JavaScript. Restructured to mirror the cinematic page flow and scroll behavior of [bugatti.com](https://www.bugatti.com) — Lenis smooth inertial scroll, GSAP ScrollTrigger pinning and parallax, horizontal model carousel driven by vertical scroll, and a minimal black-and-white aesthetic.
+A premium, immersive luxury hypercar homepage built with vanilla HTML, CSS, and JavaScript. Clones the layout, hero video backgrounds, section order, and scroll behavior of [bugatti.com](https://www.bugatti.com) — Lenis smooth inertial scroll, GSAP ScrollTrigger pinning and parallax, horizontal model carousel driven by vertical scroll, and a minimal black-and-white aesthetic with dark red cinematic overlays.
+
+All media is royalty-free from [Pexels](https://www.pexels.com). This is a layout/interaction reference clone for demonstration purposes.
 
 ## Preview Locally
 
@@ -20,20 +22,19 @@ Enable **Settings → Pages → Deploy from branch → main** (or this PR branch
 
 ## Page Flow
 
-- **Hero (pinned)** — Full-screen cinematic video; text animates in while section pins
+- **Hero (pinned, centered)** — Full-screen cinematic video; script signature + headline animate in while section pins
+- **Discover Grid** — La Maison BUGATTI, Discover BUGATTI, Our History, Careers editorial cards with video backgrounds
 - **Brand Statement** — Large editorial copy block with scroll-driven reveal
-- **Models (horizontal scroll)** — One car per viewport width; vertical scroll drives horizontal carousel; specs fade in per model
-- **Model Reveals** — Stacked full-bleed viewport sections with parallax zoom
-- **Bespoke (Sur Mesure)** — Split editorial block for atelier commissions
-- **Craftsmanship** — Split text + full-bleed image section
-- **Ownership** — Concierge, atelier access, and care programme pillars
-- **Lifestyle** — Grid of experiences and collaborations
-- **Store** — Minimal call-to-action
+- **Models (horizontal scroll)** — Our Hyper Sports Cars; vertical scroll drives horizontal video carousel
+- **Model Chapters** — Stacked full-bleed viewport video sections with parallax zoom
+- **Sur Mesure** — Split editorial block with video background
+- **Heritage** — Full-bleed video section for craftsmanship and innovation
+- **BUGATTI Live** — Immersive video CTA section
 - **Footer** — Multi-column minimal footer with centered wordmark
 
 ## Navigation
 
-Minimal transparent header: **Menu** (hamburger, left), **AURION** wordmark (center), **Store** (right). Header becomes solid on scroll. Full-screen drawer with Models, Bespoke, Ownership, Lifestyle, and Store links.
+Minimal transparent header: **Menu** (hamburger, left), **BUGATTI** wordmark (center), **Store** (right). Header becomes solid on scroll. Full-screen drawer with La Maison, Discover, History, Hyper Sports Cars, Sur Mesure, and Store links.
 
 ## Stack
 
@@ -45,6 +46,6 @@ Minimal transparent header: **Menu** (hamburger, left), **AURION** wordmark (cen
 - Google Fonts (Cormorant Garamond, IBM Plex Mono, Outfit)
 - Royalty-free media from [Pexels](https://www.pexels.com)
 
-## Brand
+## Assets
 
-**AURION** is a fictional ultra-luxury hypercar manufacturer. All copy, imagery, and assets are original or royalty-free — no copyrighted Bugatti materials are used.
+All video and image assets are royalty-free from Pexels (dark red cinematic supercar footage). No copyrighted Bugatti media is hotlinked or downloaded.
